@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "finnhub-provider"
+version = "0.1.0"
+description = "Finnhub data provider for Trade_service"
+authors = []
+readme = "README.md"
+packages = [{ include = "finnhub_provider" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4"
+aiohttp = "^3.9"
+pydantic = "^2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

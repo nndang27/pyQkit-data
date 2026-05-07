@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dangdatastream"
+version = "0.1.0"
+description = "Producer–bus–consumer reference data stream library (Finnhub + Kafka) for Trade_service."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "nndang27", email = "elnino27012002@gmail.com" }]
+keywords = ["market-data", "streaming", "kafka", "finnhub", "trading", "finance"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "aiohttp>=3.9",
+  "confluent-kafka>=2.4",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dotenv = ["python-dotenv>=1.0"]
+providers = ["yfinance>=0.2.40", "pandas>=2.0"]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+"Source Code" = "https://github.com/nndang27/dangdatastream"
+"Bug Tracker" = "https://github.com/nndang27/dangdatastream/issues"
+
+[project.scripts]
+dangdatastream = "dangdatastream.cli.app:main"
+dangdatastream-producer-finnhub = "dangdatastream.producer.finnhub_realtime_producer:main"
+dangdatastream-consumer-print = "dangdatastream.consumer.print_ticks_consumer:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dangdatastream*"]
+exclude = ["dangdatastream.source_minimal_backup*"]
+
